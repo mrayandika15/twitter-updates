@@ -4,9 +4,15 @@ A Python bot that monitors Twitter/X for new tweets, summarizes and filters them
 
 ## How It Works
 
-```
-Twitter/X ──> Fetch tweets ──> Claude CLI (Sonnet) ──> Telegram
-              (twikit)         Summarize & Filter       Notification
+```mermaid
+flowchart LR
+    A["Twitter/X"] -->|twikit| B["Fetch Tweets"]
+    B -->|Home Timeline\n+ Watchlist| C["Claude CLI\n(Sonnet)"]
+    C -->|Summarize\n& Filter| D{"Relevant?"}
+    D -->|Yes| E["Telegram\nNotification"]
+    D -->|No| F["Skipped"]
+    G["state.json"] <-->|Track last\nseen IDs| B
+    H["accounts.txt"] -->|Must-watch\naccounts| B
 ```
 
 1. **Fetches tweets** from your home timeline + must-watch accounts via [twikit](https://github.com/d60/twikit)
