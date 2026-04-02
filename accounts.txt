@@ -1,0 +1,5 @@
+# Must-watch Twitter accounts (one screen name per line)
+# Lines starting with # are comments
+sama
+elikikosk
+# kaboroev

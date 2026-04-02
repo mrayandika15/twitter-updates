@@ -1,0 +1,8 @@
+.env
+data/cookies.json
+data/state.json
+data/bot.log
+data/cron.log
+__pycache__/
+*.pyc
+.venv/
